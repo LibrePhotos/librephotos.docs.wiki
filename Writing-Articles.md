@@ -228,12 +228,20 @@ This allows you to denote <var>variables</var>.
 
 ## Media
 
-### Images
+## Figures (Images)
 
-Place the image in `/assets/images/`.
+Generate a `<figure>` element with a single image and caption.
+
+| Include Parameter | Required     | Description                                                                                          |
+| ----------------- | ------------ | ---------------------------------------------------------------------------------------------------- |
+| **image_path**    | **Required** | Full path to image e.g.: `filename.jpg`. Use absolute URLS for those hosted externally.              |
+| **alt**           | Optional     | Alternate text for image.                                                                            |
+| **caption**       | Optional     | Figure caption text. Markdown is allowed.                                                            |
+
+Using the `figure` include like so:
 
 ```liquid
-{% include image file="image.ext" alt="Alternative image text" %}
+{% include figure image_path="/assets/images/unsplash-image-10.jpg" alt="this is a placeholder image" caption="This is a figure caption." %}
 ```
 
 ## Responsive video embed
@@ -274,5 +282,91 @@ To embed the following Google Drive video at url `https://drive.google.com/file/
 To embed the following video at relative url `/assets/videos/video1.mp4` into a post or page's main content you'd use:
 
 ```liquid
-{% raw %}{% include video id="video1.mp4" provider="local" %}
+{% include video id="video1.mp4" provider="local" %}
+```
+
+## Gallery
+
+Generate a `<figure>` element with optional caption of arrays with two or more images.
+
+To place a gallery add the necessary YAML Front Matter.
+
+| Name           | Required     | Description                                                                                                           |
+| -------------- | ------------ | --------------------------------------------------------------------------------------------------------------------- |
+| **url**        | Optional     | URL to link gallery image to (eg. a larger detail image).                                                             |
+| **image_path** | **Required** | Full path to image eg: `/assets/images/filename.jpg`. Use absolute URLS for those hosted externally.                  |
+| **alt**        | Optional     | Alternate text for image.                                                                                             |
+| **title**      | Optional     | Title text for image. Will display as a caption in a Magnific Popup overlay when linked to a larger image with `url`. |
+
+```yaml
+gallery:
+  - url: /assets/images/unsplash-gallery-image-1.jpg
+    image_path: /assets/images/unsplash-gallery-image-1-th.jpg
+    alt: "placeholder image 1"
+    title: "Image 1 title caption"
+  - url: /assets/images/unsplash-gallery-image-2.jpg
+    image_path: /assets/images/unsplash-gallery-image-2-th.jpg
+    alt: "placeholder image 2"
+    title: "Image 2 title caption"
+  - url: /assets/images/unsplash-gallery-image-3.jpg
+    image_path: /assets/images/unsplash-gallery-image-3-th.jpg
+    alt: "placeholder image 3"
+    title: "Image 3 title caption"
+```
+
+And then drop-in the gallery include in the body where you'd like it to appear.
+
+| Include Parameter | Required | Description                                                                                                                                                       | Default                                                                      |
+| ----------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **id**            | Optional | To add multiple galleries to a document uniquely name them in the YAML Front Matter and reference in `{% include gallery id="gallery_id" %}` | `gallery`                                                                    |
+| **layout**        | Optional | Layout type. 2 column: `half`, 3 column: `third`, single column: `''` (blank)                                                                                     | Determined by gallery size. Two items: `half`, three or more items: `third`. |
+| **class**         | Optional | Use to add a `class` attribute to the surrounding `<figure>` element for additional styling needs.                                                                |                                                                              |
+| **caption**       | Optional | Gallery caption description. Markdown is allowed.                                                                                                                 |                                                                              |
+
+```liquid
+{% include gallery caption="This is a sample gallery with **Markdown support**." %}
+```
+
+### Feature row
+
+To add a feature row containing three content blocks with text and image, add the following YAML Front Matter
+
+| Name              | Required     | Description                                                                                          | Default                            |
+| ----------------- | ------------ | ---------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **image_path**    | **Required** | Full path to image eg: `/assets/images/filename.jpg`. Use absolute URLS for those hosted externally. |                                    |
+| **image_caption** | Optional     | Caption for image, Markdown is supported eg: `"Image from [Unsplash](https://unsplash.com)"          |
+| **alt**           | Optional     | Alternate text for image.                                                                            |                                    |
+| **title**         | Optional     | Content block title.                                                                                 |                                    |
+| **excerpt**       | Optional     | Content block excerpt text. Markdown is allowed.                                                     |                                    |
+| **url**           | Optional     | URL that the button should link to.                                                                  |                                    |
+| **btn_label**     | Optional     | Button text label.                                                                                   | `more_label` in UI Text data file. |
+| **btn_class**     | Optional     | Button style.                                                                                        | `btn` |
+
+```yaml
+feature_row:
+  - image_path: /assets/images/unsplash-gallery-image-1-th.jpg
+    alt: "placeholder image 1"
+    title: "Placeholder 1"
+    excerpt: "This is some sample content that goes here with **Markdown** formatting."
+  - image_path: /assets/images/unsplash-gallery-image-2-th.jpg
+    alt: "placeholder image 2"
+    title: "Placeholder 2"
+    excerpt: "This is some sample content that goes here with **Markdown** formatting."
+    url: "#test-link"
+    btn_label: "Read More"
+    btn_class: "btn--inverse"
+  - image_path: /assets/images/unsplash-gallery-image-3-th.jpg
+    title: "Placeholder 3"
+    excerpt: "This is some sample content that goes here with **Markdown** formatting."
+```
+
+And then drop-in the feature row include in the body where you'd like it to appear.
+
+| Include Parameter | Required | Description                                                                                                                                                | Default       |
+| ----------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| **id**            | Optional | To add multiple rows to a document uniquely name them in the YAML Front Matter and reference in `{% include feature_row id="row2" %}` | `feature_row` |
+| **type**          | Optional | Alignment of the featured blocks in the row. Options include: `left`, `center`, or `right` aligned.                                                        |               |
+
+```liquid
+{% include feature_row %}
 ```
