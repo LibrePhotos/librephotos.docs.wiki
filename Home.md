@@ -1,5 +1,28 @@
 # Writing Articles
 
+Articles live in the `_posts` folder, and are written in markdown.
+File naming:
+* `0000-01-01-article-name.md`
+* `The numbers at the start of the file name are *required* and should be used to order articles.
+* The first number is always `0000`
+* The second number is the ID of the category the article is in
+* The third number is the ID of the article (unique in its category)
+
+## Front Matter
+
+Each article needs *front matter*, which goes at the top of the file. The four items below are required; other optional fields are detailed further down this page.
+
+Categories don't have to be defined anywhere else on the site - they are retrieved automatically.
+
+```markdown
+---
+title: "Structure"
+excerpt: "How the theme is organized and what all of the files are for."
+last_modified_at: 2018-03-20
+category: Getting Started
+---
+```
+
 ## Blockquotes
 
 Single line blockquote:
