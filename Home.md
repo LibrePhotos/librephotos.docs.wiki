@@ -12,14 +12,14 @@ File naming:
 
 Each article needs *front matter*, which goes at the top of the file. The four items below are required; other optional fields are detailed further down this page.
 
-Categories don't have to be defined anywhere else on the site - they are retrieved automatically.
+Categories don't have to be defined anywhere else on the site - they are retrieved automatically. Category names should have spaces replaced with dashes and dashes replaced with underscores.
 
 ```markdown
 ---
 title: "Structure"
 excerpt: "How the theme is organized and what all of the files are for."
 last_modified_at: 2018-03-20
-category: Getting Started
+category: getting-started
 ---
 ```
 
