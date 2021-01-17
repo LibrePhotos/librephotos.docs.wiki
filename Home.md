@@ -3,7 +3,7 @@
 Articles live in the `_posts` folder, and are written in markdown.
 File naming:
 * `0000-01-01-article-name.md`
-* `The numbers at the start of the file name are *required* and should be used to order articles.
+* The numbers at the start of the file name are *required* and should be used to order articles.
 * The first number is always `0000`
 * The second number is the ID of the category the article is in
 * The third number is the ID of the article (unique in its category)
